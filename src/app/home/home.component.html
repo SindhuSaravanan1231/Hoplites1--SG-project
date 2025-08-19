@@ -1,0 +1,82 @@
+<div class="" [ngClass]="{'contentOne': this.sidebarExpanded, 'contentTwo': !this.sidebarExpanded}"
+    style="max-height: 0px !important;">
+    <app-header (toggleSidebar)="onToggleSidebar()"></app-header>
+    <app-side-bar [isExpanded]="sidebarExpanded" (toggleSidebar)="onToggleSidebar()"></app-side-bar>
+    <div class="d-flex flex-column flex-root h-100 height container-fluid scrollable-container" id="kt_login_wrapper">
+
+        <div class="row p-0">
+            <div class="col-md-12 col-lg-12 col-sm-12 colheight p-2 mt-8">
+               
+                <div class="container3 d-flex ms-1 me-1 scrollable-container">
+                    <div class="col-12">
+                        <div class="d-flex ">
+                            <label class="mt-3 ms-3 size">Welcome To The University</label>
+                            <div>
+                                <img width="" height="60" src="/toplogo1.jpg" />
+                            </div>
+                           
+
+
+                        </div>
+                        <hr class="m-1">
+                        <div class="row">
+                            <div class="col-3 line img1">
+                                <h5 class="tophead" >MEDICAL</h5>
+                                <img class=" image1" height="46%" 
+                                width = 80% src="/homemedicalimg.avif" />
+                                <div class="list">
+                                    <p class="para">
+                                       Medical  journey  becoming a healer begins with a deep passion for making a difference in the world. Our medical college is not just a place of learning; it’s a place where future doctors are nurtured, empowered, and inspired to transform lives.
+                                    </p>
+                                </div>
+                                
+                                
+                            </div>
+                            <div class="col-3 line">
+                                <h5 class="tophead">DENTAL</h5>
+                                <p  class="para">
+                                    dentistry is not just about fixing smiles, but about transforming lives. Our dental college is dedicated to shaping the next generation of compassionate and skilled dental professionals who are committed to improving oral health and enhancing well-being.
+                                </p>
+                                <img class=" image1" height="46%" 
+                                width = 80% src="/homedental.jpg" />
+                                <div class="list">
+                                   
+                                </div>
+
+                            </div>
+                            <div class="col-3 line">
+                                <h5 class="tophead">ENGINEERING</h5>
+                                <img class="image1" height ="200" src="/homeengineering.png" />
+                                <div class="list">
+                                </div>
+                                <p  class="para">
+                                    engineering is the key to unlocking the solutions of tomorrow. Our engineering college is where innovation meets practicality, and where aspiring engineers are given the tools, knowledge, and inspiration to shape the future. 
+                                </p>
+                            </div>
+                            <div class="col-3 ">
+                                <h5 class="tophead">ARTS</h5>
+                                <p class="para">
+                                    arts and sciences are the foundations of innovation, creativity, and discovery. Our college is a place where curiosity meets opportunity, and where students are encouraged to explore the limitless potential of their passions. 
+
+                                </p>
+                                <img class="image1"height="46%" 
+                                width = 80% src="/homearts.jpg" />
+                                
+                                   
+
+                            
+                        </div>
+                    </div>
+
+                </div>   
+
+                
+                
+
+               
+
+        </div>
+       
+    </div>
+</div>
+<app-footer [ngClass]="{'footer': this.sidebarExpanded, 'footer2': !this.sidebarExpanded}"></app-footer>

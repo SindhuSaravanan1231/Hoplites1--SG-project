@@ -1,0 +1,120 @@
+<div class="" [ngClass]="{'contentOne': this.sidebarExpanded, 'contentTwo': !this.sidebarExpanded}"
+    style="max-height: 0px !important;">
+    <app-header (toggleSidebar)="onToggleSidebar()"></app-header>
+    <app-side-bar [isExpanded]="sidebarExpanded" (toggleSidebar)="onToggleSidebar()"></app-side-bar>
+    <div class="d-flex flex-column flex-root h-100 height" id="kt_login_wrapper">
+        <div class="row  height">
+            <div class="col-md-12 col-lg-12 col-sm-12 colheight p-2 mt-8 scrollable-container">
+                <div class="container4 d-flex ms-1 me-1 mt-5 scrollable-container">
+                    <div class="col-12 side"><label class="mt-3 ms-5 size">Upload hub</label>
+                        <hr class="ms-5 me-5">
+                        <div class="row">
+                            <div class="col-6 line pt-0">
+                                <div class="container1 mt-3 m-3">
+                                    <div class="row row1">
+                                        <label class="lab">Test Result</label><br>
+                                        <label class="input">Upload File...</label><br>
+                                    </div>
+                                    <input type="file" (change)="onFolderSelect($event)" webkitdirectory multiple
+                                        style="display: none;" #fileInput />
+                                    <button class="addbutton" title="Add" (click)="fileInput.click()">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none">
+                                            <mask id="mask0_73_1804" style="mask-type:alpha" maskUnits="userSpaceOnUse"
+                                                x="0" y="0" width="24" height="24">
+                                                <rect width="24" height="24" fill="#D9D9D9" />
+                                            </mask>
+                                            <g mask="url(#mask0_73_1804)">
+                                                <path d="M11 13H5V11H11V5H13V11H19V13H13V19H11V13Z" fill="white" />
+                                            </g>
+                                        </svg>
+                                        Add New
+                                    </button>
+                                    <button class="syncbutton ml-4" title="sychronize" (click)="uploadFiles()">
+                                        <svg width="20" height="16" viewBox="0 0 16 16" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M2.66666 11.3332V12.6665C2.66666 13.0201 2.80713 13.3593 3.05718 13.6093C3.30723 13.8594 3.64637 13.9998 3.99999 13.9998H12C12.3536 13.9998 12.6928 13.8594 12.9428 13.6093C13.1928 13.3593 13.3333 13.0201 13.3333 12.6665V11.3332M4.66666 5.99984L7.99999 2.6665M7.99999 2.6665L11.3333 5.99984M7.99999 2.6665V10.6665"
+                                                stroke="white" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                        </svg>Sychronize</button>
+                                </div>
+                            </div>
+                        
+                            <div class="col-6">
+                                <label class="labl">Uploaded files</label><br>
+                                <div *ngIf="selectedFolder ">
+                                    <ul>
+                                        <li *ngFor="let folder of folderList;let i = index"
+                                            style="color:black;font-weight:600">
+                                            <img src="/files.PNG" height="25" />
+                                            {{ folder }}
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="file">
+                                    <ul id="fileNameList">
+                                        <li *ngFor="let folder of folders">
+                                            {{ folder.name }}
+                                        </li>
+                                    </ul>
+                                </div>
+                                <p-toast></p-toast>
+                                <button type="button" (click)="clearFileName()" class="clear">Clear all</button>
+                            </div>
+                            <p-dialog header="Loading" [(visible)]="loading" [modal]="true"
+                            [closable]="false" [style]="{width: '400px'}">
+                            <div class="loading-content">
+                                <p-progressSpinner></p-progressSpinner>
+                                <p>Loading, please wait...</p>
+                                <p>"We are synchronizing files and updating the database and device. This process may take some time."</p>
+                            </div>
+                         </p-dialog>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2 searchwdt mt-1 p-0 input-group addbtn float-right sea">
+                    <input type="text" class="form-control search bdr" placeholder="Search" autocomplete="off"
+                        aria-label="Recipient's username" aria-describedby="basic-addon2" [(ngModel)]="inputValue"
+                        (keyup)="filterData($event)">
+                    <span class="input-group-text input1 bg-primary" id="basic-addon2">
+                        <strong>
+                            <svg style="color: white" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0
+                     1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"
+                                    fill="white"></path>
+                            </svg>
+                        </strong>
+                    </span>
+                </div>
+                <div class="table-with-margin mart">
+                    <p-table #dt1 [columns]="cols" [value]="filteredData" [showCurrentPageReport]="true"
+                        responsiveLayout="scroll" [globalFilterFields]="globalFilterFields" columnResizeMode="expand">
+                        <ng-template pTemplate="header" let-columns>
+                            <tr>
+                                <th *ngFor="let col of columns" pSortableColumn="{{col.field}}">
+                                    {{col.header}}
+                                </th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-columns="columns" let-rowData>
+                            <tr>
+                                <td *ngFor="let col of columns" class="{{col.align}} ui-resizable-column">
+                                    <span *ngIf="col.field !== 'action'">{{rowData[col.field]}}</span>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <tr>
+                                <td colspan="3"><span translate="LABELINFORMATION.LABEL.NORECORD"></span></td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer [ngClass]="{'footer': this.sidebarExpanded, 'footer2': !this.sidebarExpanded}"></app-footer>

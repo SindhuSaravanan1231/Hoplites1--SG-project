@@ -1,0 +1,145 @@
+.dropdown-notfication li:nth-child(1) .avatar-icon {
+   background-color: #eccc15;
+}
+
+.mar {
+   margin-top: 7px;
+}
+.Test
+{
+   width: 95%;
+   margin-left: 0%;
+   margin-top: 0%;
+}
+.margin{
+   margin-right: 1%;
+}
+.badge11 {
+   /* padding: 2px; */
+   margin-top: -7px;
+   width: 21px;
+   height: 21px;
+   margin-right: -5px;
+   border-radius: 41px;
+   background-color: rgb(168, 168, 183);
+}
+
+.color {
+   background: #ffffff !important;
+   box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.25);
+}
+
+.height {
+   height: 44px;
+   margin-left: -19%;
+}
+
+.image1 {
+   height: 35px;
+   margin-right: 12px;
+}
+.d-flex
+{
+   display: flex;
+}
+.image2 {
+   height: 35px;
+   margin-top: -5px;
+   margin-right: 17px;
+}
+
+.lab {
+   margin-top: -6px;
+   margin-left: 9%;
+   font-weight: bold;
+   margin-bottom: 0%;
+ }
+ .gin{
+   margin-left: 0%;
+ }
+ .input {
+   border: none;
+   border-bottom: 1px solid rgb(241, 240, 240);
+   width: 68%;
+   margin: auto;
+   margin-right: 22%;
+ }
+.user {
+   margin-right: 0px;
+}
+.use{
+   background: #f5f3f3;
+}
+.p{
+   display: contents;
+   color: #384A67;
+   font-weight: bolder
+}
+.log{
+   background: white;
+   color: red;
+   font-weight: bold;
+}
+.drpbor {
+   border-radius: 12px;
+   border: 1px solid #D0D0D0;
+   background: #FFF;
+   box-shadow: -2px 4px 6px 0px rgba(9, 30, 66, 0.10), 2px -2px 6px 0px rgba(9, 30, 66, 0.15);
+}
+.name {
+   color: #021639;
+   margin-left: -16%;
+   margin-top: 13%;
+   font-weight: 600;
+}
+.header-primary {
+  display: flex;
+  justify-content: space-between; /* Aligns items to the left and right */
+  align-items: center; /* Centers items vertically */
+  width: 100%;
+  padding: 0 15px; /* Adjust padding as needed */
+}
+
+.header-primary__page-name {
+  display: flex;
+  align-items: center;
+}
+
+.header-primary__user {
+  margin-left: auto; /* Pushes the user section to the right */
+}
+.img2{
+   width: 5%; 
+   border-radius: 16px;
+}
+.topname{
+   margin-left: 3%;
+}
+.menu{
+   margin-left: 79%;
+}
+.image{
+   width: 5%;
+   border-radius: 20px;
+   margin-left: 1%;
+}
+.options{
+   margin-left: 34%;
+   margin-top: -9%;
+}
+.logout-button {
+   margin-left: 4px;
+   top: 30px; 
+   left: 0;
+   background-color: #2E9ED8;
+   color: #ffffff;
+   border: 1px solid #ddd;
+   padding: 5px 10px;
+   border-radius: 5px;
+    
+ }
+ 
+ .logout-option button {
+   font-size: 14px;
+   padding: 5px 10px;
+ }

@@ -1,0 +1,231 @@
+<div class="" [ngClass]="{'contentOne': this.sidebarExpanded, 'contentTwo': !this.sidebarExpanded}"
+    style="max-height: 0px !important;">
+    <app-header (toggleSidebar)="onToggleSidebar()"></app-header>
+    <app-side-bar [isExpanded]="sidebarExpanded" (toggleSidebar)="onToggleSidebar()"></app-side-bar>
+    <div class="d-flex flex-column flex-root h-100 height" id="kt_login_wrapper">
+        <div class="row  height">
+            <div class="col-md-12 col-lg-12 col-sm-12 colheight p-2 mt-8">
+                <div class="containertab">
+                    <p-toast></p-toast>
+                    <div class="card-body p-xl-2">
+                        <div class="table-with-margin">
+                            <p-table #dt1 [columns]="cols" [value]="data" [showCurrentPageReport]="true"
+                                responsiveLayout="scroll" [globalFilterFields]="cols"
+                                [rowsPerPageOptions]="pgProperties.rowsPerPageOption" [resizableColumns]="true"
+                                columnResizeMode="expand" scrollHeight="{{pgProperties.scrollHeight}}">
+                                <ng-template pTemplate="caption">
+                                    <div class="d-flex col-12 mb-3 mt-3 align-items-center">
+                                        <div class="col-1 me-auto">
+                                            <p-dropdown class="custom-dd" placeholder="Search By Business..."
+                                                [options]="businesses" optionLabel="label"
+                                                [(ngModel)]="selectedBusiness" (onChange)="filterDevices()"
+                                                [disabled]="dropdownDisabled">
+                                            </p-dropdown>
+                                        </div>
+                                        <div class="col-1 me-auto">
+                                            <p-dropdown class="bord custom-dd ml-3" placeholder="Search By Region..."
+                                                [options]="regions" optionLabel="label" [(ngModel)]="selectedRegion"
+                                                (onChange)="filterRegionDevices()" [disabled]="dropdownDisabled">
+                                            </p-dropdown>
+                                        </div>
+                                        <div class="col-1 me-auto">
+                                            <p-dropdown class="custom-dd ml-3" placeholder="Search By Sites..."
+                                                [options]="sites" optionLabel="value" [(ngModel)]="selectedsites"
+                                                (onChange)="filtersitesDevices()">
+                                            </p-dropdown>
+                                        </div>
+                                        <div class="col-2 ms-auto">
+                                            <div class="input-group addbtn float-right">
+                                                <input type="text" class="form-control search bdr" placeholder="Search"
+                                                    autocomplete="off" aria-label="Search" [(ngModel)]="inputValue"
+                                                    (keyup)="onTypeFilter($event)">
+                                            </div>
+                                        </div>&nbsp;&nbsp;&nbsp;
+                                        <button (click)="showDialog()" title="Add"
+                                            class=" bg-primary pad  but mt-0"  style="background-color: #2C5799;"><svg
+                                                xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none">
+                                                <mask id="mask0_73_1804" style="mask-type:alpha"
+                                                    maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                                                    <rect width="24" height="24" fill="#D9D9D9" />
+                                                </mask>
+                                                <g mask="url(#mask0_73_1804)">
+                                                    <path d="M11 13H5V11H11V5H13V11H19V13H13V19H11V13Z" fill="white" />
+                                                </g>
+                                            </svg>Add</button>&nbsp;&nbsp;&nbsp;
+                                        <div *ngIf="isLoading" class="loading-overlay">
+                                            <div class="spinner"></div>
+                                        </div>
+                                        <p-dialog header="Device Information" [(visible)]="display"
+                                            [style]="{width: '50vw'}">
+                                            <div class="dialog-content">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label class="font">Site</label><br>
+                                                            <div class="dropdown-container">
+                                                                <datalist id="siteCodesList">
+                                                                    <option *ngFor="let site of filteredSiteCodes"
+                                                                        [value]="site.site_code"></option>
+                                                                </datalist>
+                                                                <input type="text" class="form-control"
+                                                                    id="selectedSiteCode" list="siteCodesList"
+                                                                    [(ngModel)]="selectedSiteId"
+                                                                    placeholder="Select site code..."
+                                                                    style="margin-top: -42px;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label class="font">Device Number</label><br>
+                                                            <span class="mt-2">{{ serialNumber }}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="button-group" style="position: relative;left: 10px;">
+                                                    <button type="button" class="savebtn2 can"
+                                                        (click)="closeDialogS()">Cancel</button>
+                                                    <button type="button" class="savebtn3 creat"
+                                                        (click)="updateSerialNumber()">Create Configuration</button>
+                                                </div>
+                                            </div>
+                                        </p-dialog>
+                                        <button class="padd but mt-0"
+                                            style="background-color: #EE5C23;" (click)=" triggerFileInput()"
+                                            title="Update"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M12 21C10.75 21 9.57933 20.7627 8.488 20.288C7.39667 19.8133 6.44667 19.1717 5.638 18.363C4.82933 17.5543 4.18767 16.6043 3.713 15.513C3.23833 14.4217 3.00067 13.2507 3 12C3 10.75 3.23767 9.57933 3.713 8.488C4.18833 7.39667 4.82967 6.44667 5.637 5.638C6.44567 4.82933 7.39567 4.18767 8.487 3.713C9.57833 3.23833 10.7493 3.00067 12 3C13.3667 3 14.6627 3.29167 15.888 3.875C17.1133 4.45833 18.1507 5.28333 19 6.35V5C19 4.71667 19.096 4.47933 19.288 4.288C19.48 4.09667 19.7173 4.00067 20 4C20.2833 4 20.521 4.096 20.713 4.288C20.905 4.48 21.0007 4.71733 21 5V9C21 9.28333 20.904 9.521 20.712 9.713C20.52 9.905 20.2827 10.0007 20 10H16C15.7167 10 15.4793 9.904 15.288 9.712C15.0967 9.52 15.0007 9.28267 15 9C15 8.71667 15.096 8.47933 15.288 8.288C15.48 8.09667 15.7173 8.00067 16 8H17.75C17.0667 7.06667 16.225 6.33333 15.225 5.8C14.225 5.26667 13.15 5 12 5C10.05 5 8.396 5.67933 7.038 7.038C5.68 8.39667 5.00067 10.0507 5 12C5 13.95 5.67933 15.6043 7.038 16.963C8.39667 18.3217 10.0507 19.0007 12 19C13.5833 19 15 18.525 16.25 17.575C17.5 16.625 18.325 15.4 18.725 13.9C18.8083 13.6333 18.9583 13.4333 19.175 13.3C19.3917 13.1667 19.6333 13.1167 19.9 13.15C20.1833 13.1833 20.4083 13.304 20.575 13.512C20.7417 13.72 20.7917 13.9493 20.725 14.2C20.2417 16.1833 19.1917 17.8127 17.575 19.088C15.9583 20.3633 14.1 21.0007 12 21ZM13 11.6L15.5 14.1C15.6833 14.2833 15.775 14.5167 15.775 14.8C15.775 15.0833 15.6833 15.3167 15.5 15.5C15.3167 15.6833 15.0833 15.775 14.8 15.775C14.5167 15.775 14.2833 15.6833 14.1 15.5L11.3 12.7C11.2 12.6 11.125 12.4877 11.075 12.363C11.025 12.2383 11 12.109 11 11.975V8C11 7.71667 11.096 7.47933 11.288 7.288C11.48 7.09667 11.7173 7.00067 12 7C12.2833 7 12.521 7.096 12.713 7.288C12.905 7.48 13.0007 7.71733 13 8V11.6Z"
+                                                    fill="white" />
+                                            </svg>Update</button>
+
+                                        <input type="file" id="fileInput" (change)="onFolderSelected($event)"
+                                            webkitdirectory directory style="display: none;" />
+                                        <p-dialog header="Update Asset Mapping" [(visible)]="displayupdate"
+                                            [breakpoints]="{ '75%': '30%' }" [style]="{ height: '50%','width': '45%'}"
+                                            [draggable]="false" [resizable]="false" [baseZIndex]="1000">
+                                            <hr class="m-0 hr1">
+                                            <div class="col-md-12 col-sm-12 container2" style="margin-top: 60px;">
+                                                <div class="col-md-3 serial" *ngIf="metadataResponse">
+                                                    <label class="font">Device ID</label><br>
+                                                    <p>{{ metadataResponse.deviceID }}</p>
+                                                </div>
+                                                <div class="col-md-3 serial">
+                                                    <label class="font">Select Site</label><br>
+                                                    <div class="dropdown-container">
+                                                        <datalist id="siteCodesList">
+                                                            <option *ngFor="let site of filteredSiteCodes"
+                                                                [value]="site.site_code"></option>
+                                                        </datalist>
+                                                        <input type="text" class="form-control" id="selectedSiteCode"
+                                                            list="siteCodesList" [(ngModel)]="selectedSiteId"
+                                                            placeholder="Select site code..." style="margin-top: -8px;">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 serial">
+                                                    <div class="row">
+                                                        <button type="button" class="savebtn1 can ml-lg-6"
+                                                            (click)="closeDialog()">Cancel</button>
+                                                        <button type="button" class="savebtn ml-lg-auto creat"
+                                                            (click)="onSubmit()">Update
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </p-dialog>
+                                    </div>
+                                    <p-table [value]="filteredDevices" [paginator]="true" [rows]="6"
+                                        [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10]">
+                                        <ng-template pTemplate="header">
+                                            <tr>
+                                                <th>Last Synced</th>
+                                                <th>Business</th>
+                                                <th>Region</th>
+                                                <th>Sub-region</th>
+                                                <th>Device ID</th>
+                                                <th>Antivirus Version</th>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="body" let-device>
+                                            <tr>
+                                                <td>{{ device['lastsynced'] }}</td>
+                                                <td>{{ device.business }}</td>
+                                                <td>{{ device.region}}</td>
+                                                <td>{{ device['subregion'] }}</td>
+                                                <td>{{ device['deviceid'] }}</td>
+                                                <td>{{ device['antivirusversion'] }}</td>
+                                            </tr>
+                                        </ng-template>
+                                    </p-table>
+                                    <p-dialog header="View Asset mapping" [(visible)]="visible"
+                                        [breakpoints]="{ '75%': '30%' }" [style]="{ height: '53%','width': '50%'}"
+                                        [draggable]="false" [resizable]="false">
+                                        <hr class="m-xl-auto  hr1">
+                                        <div class="">
+                                            <div class="col-12">
+                                                <div class="row mt-5 ml-4">
+                                                    <div class="col-3">
+                                                        <label class="lab">Business</label><br>
+                                                        <p>{{ selectedDevice?.business }}</p>
+                                                    </div>
+                                                    <div class="col-3">
+                                                        <label class="lab">Region</label><br>
+                                                        <p>
+                                                            {{ selectedDevice?.region }}
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-3">
+                                                        <label class="lab">Sub-region</label><br>
+                                                        <p>
+                                                            {{ selectedDevice?.['subregion'] }}
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-3">
+                                                        <label class="lab">Sites</label><br>
+                                                        <p>
+                                                            {{ selectedDevice?.sites }}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="row mt-5 ml-4">
+                                                    <div class="col-3">
+                                                        <label class="lab">Device ID</label><br>
+                                                        <p>
+                                                            {{ selectedDevice?.['deviceid'] }}
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-3">
+                                                        <label class="lab">Antivirus Version</label><br>
+                                                        <p>
+                                                            {{ selectedDevice?.['antivirusversion'] }}
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-3">
+                                                        <label class="lab">Last Synced</label><br>
+                                                        <p>
+                                                            {{ selectedDevice?.['lastsynced'] }}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <button type="Close" class="cls" (click)="closeViewDialog()">Close</button>
+                                        </div>
+                                    </p-dialog>
+                                </ng-template>
+                                <ng-template pTemplate="emptymessage">
+                                    <tr>
+                                        <td colspan="7"><span translate="LABELINFORMATION.LABEL.NORECORD"></span></td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer [ngClass]="{'footer': this.sidebarExpanded, 'footer2': !this.sidebarExpanded}"></app-footer>

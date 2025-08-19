@@ -1,0 +1,88 @@
+{
+  "registration": [
+    {
+      "id": "89cd",
+      "firstName": "Sindhu",
+      "lastName": "S",
+      "sgid": "123",
+      "mailid": "sindhu@gmail.com",
+      "validFrom": "2025-04-20",
+      "validTo": "2025-04-29",
+      "userProfile": "Global Admin",
+      "status": null
+    },
+    {
+      "id": "458d",
+      "firstName": "Sonika",
+      "lastName": "S",
+      "sgid": "234",
+      "mailid": "sonika@gmail.com",
+      "validFrom": "2025-04-15",
+      "validTo": "2025-05-05",
+      "userProfile": "Project Manager",
+      "status": "disabled"
+    },
+    {
+      "firstName": "saratha",
+      "lastName": "revi",
+      "sgid": "56",
+      "mailid": "sr@gmail.com",
+      "validFrom": "2025-04-21",
+      "validTo": "2025-04-29",
+      "userProfile": "key users",
+      "id": "1301"
+    },
+    {
+      "id": "f6c3",
+      "firstName": "venkat",
+      "lastName": "sekar",
+      "sgid": "789",
+      "mailid": "vs@gmail.com",
+      "validFrom": "2025-04-28T18:30:00.000Z",
+      "validTo": "2025-04-28T18:30:00.000Z",
+      "userProfile": "Plant Energy Champion",
+      "status": "disabled"
+    },
+    {
+      "id": "cbc2",
+      "firstName": "kavya",
+      "lastName": "maran",
+      "sgid": "765",
+      "mailid": "km@gmail.com",
+      "validFrom": "2025-04-21T18:30:00.000Z",
+      "validTo": "2025-04-20T18:30:00.000Z",
+      "userProfile": "key users"
+    },
+    {
+      "id": "e44c",
+      "firstName": "ragendra",
+      "lastName": "prasanth",
+      "sgid": "890",
+      "mailid": "rp@gmail.com",
+      "validFrom": "2025-04-22T18:30:00.000Z",
+      "validTo": "2025-04-21T18:30:00.000Z",
+      "userProfile": "plant management"
+    },
+    {
+      "id": "ab9a",
+      "firstName": "alfin",
+      "lastName": "victor",
+      "sgid": "345",
+      "mailid": "av@gmail.com",
+      "validFrom": "2025-04-28T18:30:00.000Z",
+      "validTo": "2025-04-28T18:30:00.000Z",
+      "userProfile": "key users"
+    },
+    {
+      "id": "a0b1",
+      "firstName": "ragavi",
+      "lastName": "ragu",
+      "sgid": "8976",
+      "mailid": "rr@gmail.com",
+      "validFrom": "2025-04-21T18:30:00.000Z",
+      "validTo": "2025-04-28T18:30:00.000Z",
+      "userProfile": "plant management",
+      "status": "disabled"
+    }
+  ]
+}

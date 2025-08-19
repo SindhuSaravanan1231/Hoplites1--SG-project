@@ -1,0 +1,169 @@
+<div class="" [ngClass]="{'contentOne': this.sidebarExpanded, 'contentTwo': !this.sidebarExpanded}"
+    style="max-height: 0px !important;">
+    <app-header (toggleSidebar)="onToggleSidebar()"></app-header>
+    <app-side-bar [isExpanded]="sidebarExpanded" (toggleSidebar)="onToggleSidebar()"></app-side-bar>
+    <div class="d-flex flex-column flex-root h-100 height container-fluid scrollable-container" id="kt_login_wrapper">
+        <div class="row p-0">
+            <div class="col-md-12 col-lg-12 col-sm-12 colheight p-2 mt-8">
+              <div class="container3 d-flex ms-1 me-1 scrollable-container">
+                    <div class="col-6 dashboard">
+                        <label>Dashboard</label>  
+                    </div>
+                    
+                    
+             </div>
+             <div class="row">
+                <div class=" aggregeate col-4 line card">
+                    <p class="head1 margin1">Aggregate</p>
+                    <div class="row">
+                        <div class="students col-6">
+                            <label class="total">Total No:Of:Girls</label>
+                            <br>
+                            <label class="label1">200</label>
+                            <img class="img2" src="/female.jpg" />
+                            <label class="total">Total No:Of:boys</label>
+                            <br>
+                            <label class="label1">200</label>
+                            <img class="img2" src="/male.jpg" />
+     
+                            
+                         </div>
+                         <div class="students col-6">
+                            <label class="total" >Total No:of:Students</label>
+                            <br>
+                            <label class="label2">400</label>
+                            <br>
+                            <img class="img3" src="/clg.jpg" />
+                            
+     
+                            
+                         </div>
+                         
+                    </div>
+                    
+                    
+                    
+                    
+                   
+                    
+                    
+                </div>
+                <div class=" aggregeate col-4 line card">
+                    <p class="head1 margin2">Admin Total Integration</p>
+                    <div class="row">
+                        <div class="col-4">
+                            <img class="img4" src="/medical1.jpg" />
+                            <p class="wrd">Medical</p>
+                            <div class="top">
+                                
+                                <div class="bottom">
+                                    <label >status</label>
+                                    <button class="registerbutton3" type="submit"   id="button">Active</button>
+                                </div>
+    
+                            </div>
+                        </div>
+                        <div class="col-4 ">
+                            <img class="img4-1" src="/dental1.jpg" />
+                            <p class="wrd-1">Dental</p>
+                            <div class="top">
+                                
+                                <div class="bottom">
+                                    <label >status</label>
+                                    <button class="registerbutton4" type="submit"   id="button">Inactive</button>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="col-4">
+                            <img class="img4-2" src="/eng1.jpg" />
+                            <p class="wrd1">Engineering</p>
+                            <div class="top">
+                               
+                                <div class="bottom">
+                                    <label >status</label>
+                                    <button class="registerbutton3" type="submit"   id="button">Active</button>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+                    
+                </div>
+                <div class=" aggregeate col-4 line card">
+                    <p class="head1 margin3">Money Management</p>
+                    <div class="row">
+                        <div class="col-4">
+                            <div>
+                                <label>Admission</label>
+                            <img class="img5" src="/note.jpg" />
+                            </div>
+                            <div class="doughnut">
+                                <p-chart type="doughnut" [data]="data2" height="147px" 
+                                width="130px"  class="w-full md:w-[30rem] " />
+                            </div>
+
+                        </div>
+                        <div class="col-4">
+                            <label>Transport</label>
+                            <img class="img5" src="/bus.jpg" />
+                            <div class="doughnut">
+                                <p-chart type="doughnut" [data]="data3" height="147px" 
+                                width="130px"  class="w-full md:w-[30rem] " />
+                            </div>
+
+
+                        </div>
+                        <div class="col-4">
+                            <label>Mess</label>
+                            <img class="img5" src="/mess.jpg" />
+                            <div class="doughnut">
+                                <p-chart type="doughnut" [data]="data4" height="147px" 
+                                width="130px"  class="w-full md:w-[30rem] " />
+                            </div>
+
+
+                        </div>
+
+                    </div>
+                    
+                </div>
+
+            </div>
+            <div class="row">
+                <div class=" aggregeate col-6 line card">
+                    <p class="head1 margin4">Attendence Summary</p>
+                    <div class="card2">
+                        <p-chart type="bar" height="196px" 
+                        width="571px"  [data]="data" [options]="options"  />
+                    </div>
+                    
+                    
+                </div>
+                <div class=" aggregeate col-6 line card">
+                    <p class="head1 margin5">Student Population</p>
+                    <div class="">
+                        <p-chart type="bar" height="174px"
+                        width="570px" [data]="data1"  class="h-[30rem]" />
+                    </div>
+                </div>
+
+            </div>
+             </div>   
+
+                
+                
+
+                
+                
+
+               
+
+        </div>
+       
+    </div>
+</div>
+<app-footer [ngClass]="{'footer': this.sidebarExpanded, 'footer2': !this.sidebarExpanded}"></app-footer>

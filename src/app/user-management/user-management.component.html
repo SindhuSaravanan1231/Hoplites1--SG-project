@@ -1,0 +1,193 @@
+<div class="" [ngClass]="{'contentOne': this.sidebarExpanded, 'contentTwo': !this.sidebarExpanded}"
+    style="max-height: 0px !important;">
+    <app-header (toggleSidebar)="onToggleSidebar()"></app-header>
+    <app-side-bar [isExpanded]="sidebarExpanded" (toggleSidebar)="onToggleSidebar()"></app-side-bar>
+    <div class="d-flex flex-column flex-root h-100 height" id="kt_login_wrapper">
+        <div class="row  height">
+            <div class="col-md-12 col-lg-12 col-sm-12 colheight p-2 mt-8">
+                <div class="containertab scrollable-container">
+                    <div class="card-body p-xl-2">
+                        <div class="table-with-margin">
+                            <p-table #dt1 [columns]="cols" [value]="filteredData" [showCurrentPageReport]="true"
+                                responsiveLayout="scroll" [globalFilterFields]="globalFilterFields" [paginator]="true"
+                                [globalFilterFields]="cols" [rows]="pgProperties.initalRow"
+                                currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                                [rowsPerPageOptions]="pgProperties.rowsPerPageOption" [resizableColumns]="true"
+                                columnResizeMode="expand" scrollHeight="{{pgProperties.scrollHeight}}">
+                                <ng-template pTemplate="caption">
+                                    <div class="d-flex mb-3 mt-3">
+
+                                        <div class="searchwdt mr-5 p-0 input-group addbtn float-right sear">
+                                            <button class=" bg-primary upload-btn-wrapper asseraddbtn but mr-5 mt-0"
+                                                (click)="onclickadd($event)" title="Add"><svg
+                                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none">
+                                                    <mask id="mask0_73_1804" style="mask-type:alpha"
+                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                                                        <rect width="24" height="24" fill="#D9D9D9" />
+                                                    </mask>
+                                                    <g mask="url(#mask0_73_1804)">
+                                                        <path d="M11 13H5V11H11V5H13V11H19V13H13V19H11V13Z"
+                                                            fill="white" />
+                                                    </g>
+                                                </svg>Add User</button>&nbsp;&nbsp;&nbsp;
+                                           
+                                            <p-dialog header="Role Assignment Center" [(visible)]="displayDialog"
+                                                [breakpoints]="{ '75%': '30%' }"
+                                                [style]="{ height: '63%', width: '55%' }" [draggable]="false"
+                                                [resizable]="false">
+                                                <hr class="m-0 hr1">
+                                                <div class="col-md-12 col-sm-12 container2">
+                                                    <div class="row">
+                                                        <div class="col-6">
+                                                            <div class="row">
+                                                                <label class="lab">SGID</label><br>
+                                                                <input type="text" placeholder="Enter SGID..."
+                                                                    class="input" [(ngModel)]="sgids" required>
+                                                            </div>
+                                                            <div class="row">
+                                                                <label class="lab">Name</label><br>
+                                                                <input type="text" placeholder="Enter Name..."
+                                                                    class="input" [(ngModel)]="username">
+                                                            </div>
+                                                            <div class="row">
+                                                                <label class="lab">Region</label><br>
+                                                                <p-dropdown class="bord custom-dd input"
+                                                                    placeholder="Select By region..."
+                                                                    [options]="regions" [(ngModel)]="selectedRegion"
+                                                                    appendTo="body" [disabled]="dropdownDisabled">
+                                                                </p-dropdown>
+                                                            </div>
+                                                            <div class="row">
+                                                                <label class="lab">Business</label><br>
+                                                                <p-dropdown class="custom-dd input"
+                                                                    placeholder="Select By Business..."
+                                                                    [options]="businesses"
+                                                                    [(ngModel)]="selectedBusiness" appendTo="body">
+                                                                </p-dropdown>
+                                                            </div>
+                                                         
+                                                            <div class="row">
+                                                                <label class="lab">Country</label><br>
+                                                                <p-dropdown class="custom-dd input"
+                                                                            placeholder="Select By Country..."
+                                                                            [options]="descriptions"
+                                                                            [(ngModel)]="selectedcountry"
+                                                                            appendTo="body"
+                                                                           >
+                                                                </p-dropdown>
+                                                              </div>                                                                      
+                                                            <div class="row">
+                                                                <label class="lab">Site</label><br>
+                                                                <p-dropdown class="custom-dd input"
+                                                                    placeholder="Select By Site..."
+                                                                    [options]="sites" [(ngModel)]="selectedsites"
+                                                                    appendTo="body" >
+                                                                </p-dropdown>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-4">
+                                                            <div class="row ">
+                                                                
+                                                                <label class="lab">Role:&nbsp;{{ selectedRole }}</label><br>
+                                                                <select class="custom-ddd input"style="height: 40px;" [(ngModel)]="selectedRole" (change)="selectRole($event)">
+                                                                    <option value="" disabled>Select role...</option>
+                                                                    <option value="Global Admin" *ngIf="!isAdminRole()">Admin</option>
+                                                                    <option value="Contributor">Contributor</option>
+                                                                    <option value="Read Only">Read Only</option>
+                                                                </select>
+                                                            </div>
+                                                            <div *ngIf="selectedRole === 'Contributor'">
+                                                                <div class="col-md-3 col-xl-3 col-lg-3 col-sm-12">
+                                                                    <label class="lab1">Contributor Type</label>
+                                                                </div>
+                                                                <div class="form-check drp">
+                                                                    <input class="form-check-input" type="radio"
+                                                                        name="contributorType" id="addContributorRadio"
+                                                                        value="Add Contributor"
+                                                                        [(ngModel)]="contributorType">
+                                                                    <label class="form-check-label"
+                                                                        for="addContributorRadio">Add
+                                                                        Contributor</label>
+                                                                </div>
+                                                                <div *ngIf="contributorType === 'Add Contributor'"
+                                                                    style="margin-left:22%;">
+                                                                    <label for="adminRoles">Select Admin Role:</label>
+                                                                    <select id="adminRoles" name="adminRoles"
+                                                                        [(ngModel)]="selectedAdminRole" class="drpbor1"
+                                                                        style="margin-left:0%;height: auto;color: #495057;">
+                                                                        <option *ngIf="!checkIfRegionAdmin() && !checkIfBusinessAdmin() && !checkIfCountryAdmin() && !checkIfSiteAdmin()" value="Region Admin">Region Admin</option>
+                                                                        <option *ngIf="!checkIfBusinessAdmin() && !checkIfCountryAdmin() && !checkIfSiteAdmin() "value="BU Admin">BU Admin</option>
+                                                                        <option *ngIf="!checkIfCountryAdmin() && !checkIfSiteAdmin()" value="Country Admin">Country Admin</option>
+                                                                        <option value="Site Admin">Site Admin</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="form-check drp">
+                                                                    <input class="form-check-input" type="radio"
+                                                                        name="contributorType"
+                                                                        id="readOnlyContributorRadio" value="Read Only"
+                                                                        [(ngModel)]="contributorType">
+                                                                    <label class="form-check-label"
+                                                                        for="readOnlyContributorRadio">Read Only</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <button type="cancel" class="Cancel"
+                                                            (click)="closeDialog()">Cancel</button>
+                                                        <button type="AddUser" (click)="sendUserData()" class="Add">Add
+                                                            User</button>
+                                                    </div>
+                                                    <p-toast></p-toast>
+                                                </div>
+                                            </p-dialog>
+                                            <input type="text" class="form-control search bdr" placeholder="Search"
+                                                autocomplete="off" aria-label="Recipient's username"
+                                                aria-describedby="basic-addon2" [(ngModel)]="inputValue"
+                                                (keyup)="filterData($event)">
+                                            <span class="input-group-text input1 bg-primary" id="basic-addon2">
+                                                <strong>
+                                                    <svg style="color: white" xmlns="http://www.w3.org/2000/svg"
+                                                        width="16" height="16" fill="currentColor" class="bi bi-search"
+                                                        viewBox="0 0 16 16">
+                                                        <path
+                                                            d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0
+                                         1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"
+                                                            fill="white"></path>
+                                                    </svg>
+                                                </strong>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                                <ng-template pTemplate="header" let-columns>
+                                    <tr>
+                                        <th *ngFor="let col of columns" pSortableColumn="{{col.field}}">
+                                            {{col.header}}
+                                            <p-sortIcon class="hidecontent" field="{{col.field}}"></p-sortIcon>
+                                        </th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-columns="columns" let-rowData>
+                                    <tr>
+                                        <td *ngFor="let col of columns" class="{{col.align}}"
+                                            class="ui-resizable-column">
+                                            <span *ngIf="col.field!=='action'">{{rowData[col.field]}}</span>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="emptymessage">
+                                    <tr>
+                                        <td colspan="7"><span translate="LABELINFORMATION.LABEL.NORECORD"></span></td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer [ngClass]="{'footer': this.sidebarExpanded, 'footer2': !this.sidebarExpanded}"></app-footer>

@@ -1,0 +1,185 @@
+<div class="" [ngClass]="{'contentOne': this.sidebarExpanded, 'contentTwo': !this.sidebarExpanded,}"
+    style="max-height: 0px !important;" >
+    <app-header (toggleSidebar)="onToggleSidebar()" ></app-header>
+    <app-side-bar [isExpanded]="sidebarExpanded" (toggleSidebar)="onToggleSidebar()"></app-side-bar>
+    <div class="d-flex flex-column flex-root h-100 height container-fluid scrollable-container" id="kt_login_wrapper">
+        <div class="row p-0">
+         <div class="col-md-12 col-lg-12 col-sm-12 colheight p-2 mt-8">
+          
+         </div>
+        
+<!-- <div class="top1 row" [ngClass]="{ 'blurred': isPopupOpen }">
+  <label class="register col-6">User Management</label>
+  <div class="col-6">
+    <input type="text" class="search1" placeholder="Search" [(ngModel)]="inputValue" />
+    <svg xmlns="http://www.w3.org/2000/svg" class="tool1" width="24" height="24" viewBox="0 0 24 24" fill="#808080">
+      <path
+        d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z">
+      </path>
+    </svg>
+  </div>
+
+  
+  <button class="button col-6" (click)="onclick()">
+    <i class="pi pi-plus" id="icon1"></i>Add User
+  </button>
+</div> -->
+
+
+<!-- <ng-template #addUserDialog >
+  <h2 mat-dialog-title>Add User</h2>
+  <form [formGroup]="registrationForm" (ngSubmit)="onFormSubmit()">
+    <mat-dialog-content>
+      <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" required />
+          <mat-error *ngIf="firstName?.errors?.['required'] && firstName?.touched">First Name is required.</mat-error>
+      
+
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-raised-button color="primary" type="submit" (click)="submitted()">Submit</button>
+      <button mat-button mat-dialog-close type="button">Cancel</button>
+    </mat-dialog-actions>
+  </form>
+</ng-template> -->
+
+            <!-- <div class="col-md-12 col-lg-12 col-sm-12 colheight p-2 mt-8" >
+              
+             
+                  <div class="top1 row"  [ngClass]="{'blurred': isPopupOpen}" >
+                    <label class="register col-6">  User Management </label>
+                    <div class="  col-6">
+                      <input type="text" class="search1" placeholder=" Search " [(ngModel)]="inputValue"  (keyup)="onTypeFilter($event)" >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="tool1" width="24" height="24" 
+                   viewBox="0 0 24 24" fill="#808080" ><path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"></path></svg> 
+                   
+                    </div>
+                    
+                    <button   class="button col-6" (click)="onclick()">Add User</button>          
+                  </div>
+                  
+                  <form [formGroup] = "registrationForm" (ngSubmit) = "onFormSubmit()" (ngCancel) = "onFormCancel()" >
+                    <p-dialog header="Add User"  class ="adduser container1" [closable]="false" [(visible)]="display"
+                      [style]="{width: '50vw'  }">
+                      
+                  <div class="dialog-content row ">
+                    
+                      
+                    
+                    <div class="registerbox col-6 " >
+                      <label for="input1 ">First Name <span style="color: rgb(17, 16, 16);">*</span> </label>
+                      <input type="text" class="input" id="input1" name="input1"   formControlName="firstName" required  >
+                        <div class="form-text text-danger"  *ngIf="firstName.errors?.['required'] &&firstName.touched && firstName.invalid">
+                        First Name is required.
+                    
+                       </div>
+                      </div>
+                   <div class="registerbox col-6 ">
+                    <label for="input2"> Last Name  <span style="color: rgb(17, 16, 16);">*</span></label>
+                    <input type="text" class="input" id="input2" name="input2"  formControlName="lastName" required>
+                    <div class="form-text text-danger" *ngIf="lastName.errors?.['required'] && lastName.touched && lastName.invalid">
+                      Last Name is required.
+                    </div>
+                    </div>
+                   <div class="registerbox col-6">
+                    <label for="input3"> SG ID  <span style="color: rgb(17, 16, 16);">*</span> </label>
+                    <input type="text" class="input" id="input3" name="input3"  formControlName="sgid" required>
+                    <div class="form-text text-danger" *ngIf="sgid.errors?.['required'] && sgid.touched">
+                      SG ID is required.
+                    </div>
+                   </div>
+                   <div class="registerbox col-6">
+                    <label for="input4"> Mail ID  <span style="color: rgb(17, 16, 16);">*</span> </label>
+                    <input type="email" class="input" id="input4" name="input4"  formControlName="mailid" required>
+                    <div class="form-text text-danger" *ngIf="mailid.errors?.['required'] && mailid.touched">
+                      Mail Id is required.
+                    </div>
+                   </div>              
+                    <div class="registerbox col-6">
+                      <label for="input5" > Valid From  <span style="color: rgb(17, 16, 16);">*</span> </label>
+                      <input type="date" class="input" id="input5" [min]="today" name="input5"    ng-minlength="10" ng-maxlength="10" formControlName="validFrom" required>
+                      <div class="form-text text-danger" *ngIf="validFrom.errors?.['required'] && validFrom.touched">
+                        Valid From Date is required.
+                      </div>              
+                    </div >
+                    <div class="registerbox col-6">
+                      <label for="input6"> Valid To <span style="color: rgb(17, 16, 16);">*</span> </label>
+                      <input type="date" class="input" id="input6" name="input6"  formControlName="validTo" required>
+                      <div class="form-text text-danger" *ngIf="validTo.errors?.['required'] && validTo.touched">
+                        Valid To Date is required.
+                      </div>
+                    </div>
+                    <div class="registerbox col-6">
+                      <label for="input7"> User Profile  <span style="color: rgb(17, 16, 16);">*</span></label>
+                      <select id="options" class="input" name="input7" required  formControlName="userProfile">
+                        <option value="Deployment Manager">Deployment Manager</option>
+                        <option value="Project Manager">Project Manager</option>
+                        <option value="Global Admin">Global Admin</option>
+                      </select><br>
+                      <div class="form-text text-danger" *ngIf="userProfile.errors?.['required'] && userProfile.touched">
+                        User Profile is required.
+                      </div>           
+                    </div>
+                    <button class="registerbutton col-6" type="submit"   (click)="submitted()"  id="button">Submit</button>
+                   
+                     <button class="registerbutton1 col-6" type="submit"  (click)="cancel()" id="button">Cancel</button>
+                </div>
+              </p-dialog>
+              </form>
+              
+
+                 
+             <div> 
+              
+              <p-table  [ngClass]="{'blurred': isPopupOpen}" [value]="uniqueProducts" [paginator]="true" [rows]="6"
+              [showCurrentPageReport]="true" currentPageReportTemplate="{first} - {last} of {totalRecords}"
+              [rowsPerPageOptions]="[5, 10, 15, 20]"  [responsive]="true"
+              class="p-datatable" id="products_data">
+                 
+                  <ng-template pTemplate="header" >
+                   <tr class="table-row" >
+                     
+                      <th *ngFor="let col of columns">{{ col.header }}</th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-product >
+                      <tr class="parent-container "  >
+                        <td class="child-box">{{ product.sgid }}</td>
+                        <td class="child-box">{{ product.firstName }} {{ product.lastName }}</td>
+                        <td class="child-box">{{ product.mailid}}</td>
+                        <td class="child-box">{{ product.validFrom }}</td>
+                        <td class="child-box">{{ product.validTo }}</td>
+                        <td class="child-box">{{ product.userProfile}}</td>
+                      </tr>
+                   </ng-template>
+                </p-table>
+              
+              </div>
+             
+              <div>
+                <button class="export"  [ngClass]="{'blurred': isPopupOpen}" (click)="download()" >Export Excel</button>
+              </div>
+              
+                 </div> -->
+                 
+                    
+               
+                
+                  
+                     
+        </div>
+                
+
+                
+                
+                
+
+               
+
+        </div>
+       
+    
+
+  
+</div>
+

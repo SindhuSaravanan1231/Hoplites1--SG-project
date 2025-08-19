@@ -1,0 +1,273 @@
+<div class="" [ngClass]="{'contentOne': this.sidebarExpanded, 'contentTwo': !this.sidebarExpanded}"
+    style="max-height: 0px !important;">
+    <app-header (toggleSidebar)="onToggleSidebar()"></app-header>
+    <app-side-bar [isExpanded]="sidebarExpanded" (toggleSidebar)="onToggleSidebar()"></app-side-bar>
+    <div class="d-flex flex-column flex-root h-100 height container-fluid scrollable-container" id="kt_login_wrapper">
+        <div class="row p-0">
+            <div class="col-md-12 col-lg-12 col-sm-12 colheight p-2 mt-8">
+                <div class="container3 d-flex ms-1 me-1 scrollable-container">
+                    <div class="col-12">
+                        <div class="d-flex ">
+                            <label class="mt-3 ms-3 size">Overall Status</label>
+                            <button type="button" class="Topic mt-2" data-bs-toggle="dropdown" aria-expanded="false">
+                                Time Sync
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="15" viewBox="0 0 12 12"
+                                    fill="none">
+                                    <path
+                                        d="M1.885 3.11499L1 3.99999L6 8.99999L11 3.99999L10.115 3.11499L6 7.22999L1.885 3.11499Z"
+                                        fill="#7C797A" />
+                                </svg>
+                            </button>
+                            <div class="dropdown-menu drpbor">
+                                <div class="form-group">
+                                    <div class="col-md-3 col-xl-3 col-lg-3 col-sm-12">
+                                        <label class="dur m-1">Select Duration...</label>
+                                    </div>
+                                    <hr class="m-1" />
+                                    <div class="form-check drp">
+                                        <input class="form-check-input" type="radio" value="24_hours"
+                                            name="flagRadioGroup" (change)="fetchData('24_hours')" />
+                                        <label>24 Hours</label>
+                                    </div>
+                                    <div class="form-check drp">
+                                        <input class="form-check-input" type="radio" value="7_days"
+                                            name="flagRadioGroup" (change)="fetchData('7_days')" />
+                                        <label>7 Days</label>
+                                    </div>
+                                    <div class="form-check drp">
+                                        <input class="form-check-input" type="radio" value="1_month"
+                                            name="flagRadioGroup" (change)="fetchData('1_month')" />
+                                        <label>1 Month</label>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <hr class="m-1">
+                        <div class="row">
+                            <div class="col-3 line">
+                                <div class="">
+                                    <img src="/scaned.PNG" height="40" class="pic">
+                                    <h5 class="scan1">Total Devices Scanned</h5>
+                                </div>
+                                <div *ngIf="!fetchedData" class="justify-content-center">
+                                    <label class="scan device leng">{{ headDropDetail?.scanid_count }}</label>
+                                </div>
+                                <div *ngIf="fetchedData" class="justify-content-center">
+                                    <label class="scan device leng">{{ scanIdCount }}</label>
+                                </div>
+                            </div>
+                            <div class="col-3 line">
+                                <div class="">
+                                    <img src="/detect.PNG" height="40" class="m-0 p-0 ml-3">
+                                    <h5 class="scan1">Total Vulnerabilities Detected</h5>
+                                </div>
+                                <div *ngIf="!fetchedData" class="justify-content-center">
+                                    <label class="scan cover leng">{{
+                                        OverAllStsVulnerabilitiesDetail?.vulnerabilities}}</label>
+                                </div>
+                                <div *ngIf="fetchedData" class="justify-content-center">
+                                    <label class="scan device leng">{{ vulnerabilitie_count }}</label>
+                                </div>
+
+                            </div>
+                            <div class="col-3 line">
+                                <div class="">
+                                    <img src="/convert.PNG" height="40" class="m-0 p-0 ml-3">
+                                    <h5 class="scan1">Total No.of Regions Covered</h5>
+                                </div>
+                                <div *ngIf="!fetchedData" class="justify-content-center">
+                                    <label class="scan cover leng">{{ headDropDetail?.region_count }}</label>
+                                </div>
+                                <div *ngIf="fetchedData" class="justify-content-center">
+                                    <label class="scan cover leng">{{ regionCount }}</label>
+                                </div>
+                            </div>
+                            <div class="col-3 ">
+                                <div class="">
+                                    <img src="/totaldevice.PNG" height="45" class="pic">
+                                    <h5 class="scan2">Solution Version</h5>
+                                </div>
+                                <div class=" justify-content-center">
+                                    <label class="solution version1">{{headDropDetail?.solutionversion }}</label>
+                                </div>
+                                <div class="row p-0 m-0 conrow3 border-top-1" style="height: 28%;">
+                                    <div class="col-6 row p-0 m-0 border-right">
+                                        <div class="col-4">
+                                            <img src="/version.PNG" height="23" class="m-0 p-0 ">
+                                        </div>
+                                        <div class="col-8 d-grid">
+                                            <label class="row justify-content-center count">ClamAV Version</label>
+                                            <label class="row justify-content-center no version1">{{
+                                                headDropDetail?.currentversion }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 row p-0 m-0">
+                                        <div class="col-4">
+                                            <img src="/version.PNG" height="23" class="m-0 p-0 ">
+                                        </div>
+                                        <div class="col-8 d-grid">
+                                            <label class="row justify-content-center count1">Stinger</label>
+                                            <label class="row justify-content-center no1 version1">N/A</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="container4 d-flex ms-1 me-1 mt-1">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between">
+                            <label class="mt-3 ms-3 size">Device Scan Spectrum</label>
+                            <div class="drp7 mt-3">
+                                <div class="container">
+                                    <button type="button" class=" drp3 Topic" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        Time Count
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="15"
+                                            viewBox="0 0 12 12" fill="none">
+                                            <path
+                                                d="M1.885 3.11499L1 3.99999L6 8.99999L11 3.99999L10.115 3.11499L6 7.22999L1.885 3.11499Z"
+                                                fill="#7C797A" />
+                                        </svg>
+                                    </button>
+                                    <div class="dropdown-menu drpbor">
+                                        <div class="form-group">
+                                            <div class="col-md-3 col-xl-3 col-lg-3 col-sm-12">
+                                                <label class="dur m-1">Select Duration...</label>
+                                            </div>
+                                            <hr class="m-1" />
+                                            <div class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="exampleRadios"
+                                                    id="tenDays" value="10_days" (change)="onDurationChange($event)" />
+                                                <label class="form-check-label" for="tenDays">10 Days</label>
+                                            </div>
+                                            <div class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="exampleRadios"
+                                                    id="twentyDays" value="20_days"
+                                                    (change)="onDurationChange($event)" />
+                                                <label class="form-check-label" for="twentyDays">20 Days</label>
+                                            </div>
+                                            <div class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="exampleRadios"
+                                                    id="thirtyDays" value="30_days"
+                                                    (change)="onDurationChange($event)" />
+                                                <label class="form-check-label" for="thirtyDays">30 Days</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="container">
+                                    <button type="button" class="drp4 Topic" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Region
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="15" viewBox="0 0 12 12" fill="none">
+                                            <path d="M1.885 3.11499L1 3.99999L6 8.99999L11 3.99999L10.115 3.11499L6 7.22999L1.885 3.11499Z" fill="#7C797A" />
+                                        </svg>
+                                    </button>
+                                    <div class="dropdown-menu drpbor">
+                                        <div class="form-group">
+                                            <div class="col-md-3 col-xl-3 col-lg-3 col-sm-12">
+                                                <label class="dur m-1">Select Business(es)...</label>
+                                            </div>
+                                            <hr class="m-1" />
+                                            <div *ngIf="selectedRegion === 'India' || !selectedRegion" class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="regionRadios" id="thirtyDays" value="30_days"
+                                                    [checked]="selectedRegion === 'India'" (change)="onDurationChange($event)" />
+                                                <label class="form-check-label" for="india">India</label>
+                                            </div>
+                                            <div *ngIf="selectedRegion === 'Asia Pacific' || !selectedRegion" class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="regionRadios" id="thirtyDays" value="30_days"
+                                                    [checked]="selectedRegion === 'Asia Pacific'" (change)="onDurationChange($event)" />
+                                                <label class="form-check-label" for="asiaPacific">Asia Pacific</label>
+                                            </div>
+                                            <div *ngIf="selectedRegion === 'EMEA' || !selectedRegion" class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="regionRadios" id="emea" value="EMEA"
+                                                    [checked]="selectedRegion === 'EMEA'" (change)="onDurationChange($event)" />
+                                                <label class="form-check-label" for="emea">EMEA</label>
+                                            </div>
+                                            <div *ngIf="selectedRegion === 'North America' || !selectedRegion" class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="regionRadios" id="northAmerica" value="North America"
+                                                    [checked]="selectedRegion === 'North America'" (change)="onDurationChange($event)" />
+                                                <label class="form-check-label" for="northAmerica">North America</label>
+                                            </div>
+                                            <div *ngIf="selectedRegion === 'Latin America' || !selectedRegion" class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="regionRadios" id="latinAmerica" value="Latin America"
+                                                    [checked]="selectedRegion === 'Latin America'" (change)="onDurationChange($event)" />
+                                                <label class="form-check-label" for="latinAmerica">Latin America</label>
+                                            </div>
+                                            <div *ngIf="selectedRegion === 'TIP' || !selectedRegion" class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="regionRadios" id="tip" value="TIP"
+                                                    [checked]="selectedRegion === 'TIP'" (change)="onDurationChange($event)" />
+                                                <label class="form-check-label" for="tip">TIP</label>
+                                            </div>
+                                            <div *ngIf="selectedRegion === 'HPS' || !selectedRegion" class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="regionRadios" id="hps" value="HPS"
+                                                    [checked]="selectedRegion === 'HPS'" (change)="onDurationChange($event)" />
+                                                <label class="form-check-label" for="hps">HPS</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                                <div class="container">
+                                    <button type="button" class=" drp6 Topic" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        Businesses
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="15"
+                                            viewBox="0 0 12 12" fill="none">
+                                            <path
+                                                d="M1.885 3.11499L1 3.99999L6 8.99999L11 3.99999L10.115 3.11499L6 7.22999L1.885 3.11499Z"
+                                                fill="#7C797A" />
+                                        </svg>
+                                    </button>
+                                    <div class="dropdown-menu drpbor">
+                                        <div class="form-group">
+                                            <div class="col-md-3 col-xl-3 col-lg-3 col-sm-12">
+                                                <label class="dur m-1">Select Business...</label>
+                                            </div>
+                                            <hr class="m-1" />
+                                            <div *ngIf="!selectedBusiness || selectedBusiness === 'Glass'"
+                                                class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="businessRadios"
+                                                    id="Glass" value="Glass" [checked]="selectedBusiness === 'Glass'"
+                                                    (change)="onDurationChangenew($event)" />
+                                                <label class="form-check-label" for="Glass">Glass</label>
+                                            </div>
+                                            <div *ngIf="!selectedBusiness || selectedBusiness === 'Weber'"
+                                                class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="businessRadios"
+                                                    id="Weber" value="Weber" [checked]="selectedBusiness === 'Weber'"
+                                                    (change)="onDurationChangenew($event)" />
+                                                <label class="form-check-label" for="Weber">Weber</label>
+                                            </div>
+
+                                            <div *ngIf="!selectedBusiness || selectedBusiness === 'SEFPRO'"
+                                                class="form-check drp">
+                                                <input class="form-check-input" type="radio" name="businessRadios"
+                                                    id="SEFPRO" value="SEFPRO" [checked]="selectedBusiness === 'SEFPRO'"
+                                                    (change)="onDurationChangenew($event)" />
+                                                <label class="form-check-label" for="SEFPRO">SEFPRO</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="">
+                        <div class="scrollable-container card">
+                            <p-chart type="bar" height="268px" [data]="data" [options]="options"></p-chart>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<app-footer [ngClass]="{'footer': this.sidebarExpanded, 'footer2': !this.sidebarExpanded}"></app-footer>
